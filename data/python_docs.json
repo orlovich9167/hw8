@@ -1,0 +1,77 @@
+[
+  {
+    "id": "lists",
+    "title": "Списки (list)",
+    "content": "Список (list) — изменяемая упорядоченная коллекция объектов. Создаётся через квадратные скобки: my_list = [1, 2, 3] или через конструктор list(). Основные методы: append(x) добавляет элемент в конец, extend(iterable) добавляет все элементы итерируемого объекта, insert(i, x) вставляет элемент на позицию i, remove(x) удаляет первое вхождение x, pop([i]) удаляет и возвращает элемент по индексу, sort() сортирует список на месте, reverse() разворачивает список. Списки поддерживают срезы: my_list[1:3], отрицательные индексы: my_list[-1]. Длина списка: len(my_list). Проверка вхождения: x in my_list."
+  },
+  {
+    "id": "dicts",
+    "title": "Словари (dict)",
+    "content": "Словарь (dict) — изменяемая коллекция пар ключ-значение. Создаётся через фигурные скобки: d = {'key': 'value'} или dict(). Ключи должны быть хешируемыми (строки, числа, кортежи). Основные методы: get(key, default) возвращает значение или default, keys() возвращает все ключи, values() возвращает все значения, items() возвращает пары (ключ, значение), update(other) обновляет словарь парами из other, pop(key) удаляет и возвращает значение по ключу, setdefault(key, default) возвращает значение или устанавливает default. Доступ по ключу: d['key']. Проверка ключа: 'key' in d."
+  },
+  {
+    "id": "strings",
+    "title": "Строки (str)",
+    "content": "Строка (str) — неизменяемая последовательность символов Unicode. Создаётся через одинарные, двойные или тройные кавычки. Основные методы: upper() и lower() для смены регистра, strip() удаляет пробелы по краям, split(sep) разбивает строку на список, join(iterable) объединяет элементы через строку-разделитель, replace(old, new) заменяет подстроки, find(sub) возвращает индекс первого вхождения или -1, startswith(prefix) и endswith(suffix) проверяют начало и конец строки. f-строки: f'Hello {name}'. Срезы: s[1:3]. Длина: len(s)."
+  },
+  {
+    "id": "tuples",
+    "title": "Кортежи (tuple)",
+    "content": "Кортеж (tuple) — неизменяемая упорядоченная коллекция объектов. Создаётся через круглые скобки: t = (1, 2, 3) или tuple(). Кортеж из одного элемента: t = (1,) — запятая обязательна. Поддерживает индексацию t[0], срезы t[1:3], проверку вхождения: x in t. Методы: count(x) считает количество вхождений, index(x) возвращает индекс первого вхождения. Кортежи хешируемы и могут использоваться как ключи словаря. Распаковка: a, b, c = t."
+  },
+  {
+    "id": "sets",
+    "title": "Множества (set)",
+    "content": "Множество (set) — неупорядоченная коллекция уникальных хешируемых объектов. Создаётся через фигурные скобки: s = {1, 2, 3} или set(). Пустое множество — только set(), не {}. Основные методы: add(x) добавляет элемент, remove(x) удаляет элемент (KeyError если нет), discard(x) удаляет без ошибки, pop() удаляет произвольный элемент. Операции: union (|), intersection (&), difference (-), symmetric_difference (^). Проверка: x in s, issubset(), issuperset()."
+  },
+  {
+    "id": "functions",
+    "title": "Функции (def)",
+    "content": "Функция определяется через def: def func(arg1, arg2): ... Возвращает значение через return. Без return функция возвращает None. Параметры по умолчанию: def func(x=10). Аргументы: позиционные, именованные, *args (произвольное число позиционных), **kwargs (произвольное число именованных). Аннотации типов: def func(x: int) -> str. Лямбда: lambda x: x * 2. Декораторы: @decorator перед def. Функции — объекты первого класса: можно присвоить переменной, передать как аргумент, вернуть из функции."
+  },
+  {
+    "id": "loops",
+    "title": "Циклы (for, while)",
+    "content": "Цикл for итерирует по элементам последовательности: for x in [1, 2, 3]: print(x). range(n) генерирует числа от 0 до n-1. enumerate(iterable) возвращает пары (индекс, значение). zip(a, b) объединяет элементы двух последовательностей попарно. Цикл while выполняется, пока условие истинно: while x > 0: x -= 1. break прерывает цикл, continue переходит к следующей итерации. else после цикла выполняется, если цикл не был прерван через break."
+  },
+  {
+    "id": "comprehensions",
+    "title": "Генераторы коллекций (comprehensions)",
+    "content": "List comprehension: [x**2 for x in range(10)]. С фильтром: [x for x in range(10) if x % 2 == 0]. Вложенный: [x*y for x in range(3) for y in range(3)]. Dict comprehension: {k: v for k, v in pairs}. Set comprehension: {x**2 for x in range(10)}. Generator expression: (x**2 for x in range(10)) — ленивое вычисление, не создаёт список в памяти. Генераторные выражения используются с any(), all(), sum(), min(), max()."
+  },
+  {
+    "id": "exceptions",
+    "title": "Исключения (try/except)",
+    "content": "Обработка исключений: try: ... except TypeError as e: ... Несколько except: except (TypeError, ValueError). finally: выполняется всегда. else: выполняется если исключения не было. raise ValueError('msg') вызывает исключение. Создание своих исключений: class MyError(Exception): pass. Контекстные менеджеры with: with open('file') as f: — автоматически закрывает ресурс. Цепочка исключений: raise NewError() from original_error."
+  },
+  {
+    "id": "classes",
+    "title": "Классы (class)",
+    "content": "Класс определяется через class: class MyClass: ... Конструктор: __init__(self, arg). self — ссылка на экземпляр. Атрибуты экземпляра: self.attr = value. Методы: обычные функции внутри класса с self первым параметром. Наследование: class Child(Parent). super() вызывает метод родителя. @classmethod — метод класса (cls), @staticmethod — без self/cls. @property — геттер атрибута. Множественное наследование: class C(A, B). Магические методы: __str__, __repr__, __len__, __eq__, __lt__."
+  },
+  {
+    "id": "file_io",
+    "title": "Работа с файлами",
+    "content": "Открытие файла: open('path', mode). Режимы: 'r' чтение, 'w' запись (перезапись), 'a' добавление, 'rb'/'wb' бинарный. Рекомендуется with: with open('file.txt', 'r') as f: content = f.read(). Методы: read() читает весь файл, readline() одну строку, readlines() все строки в список, write(s) записывает строку, writelines(lines) записывает список строк. Кодировка: open('file', encoding='utf-8'). pathlib.Path — объектно-ориентированная работа с путями."
+  },
+  {
+    "id": "modules",
+    "title": "Модули и импорты",
+    "content": "Модуль — файл .py. Импорт: import math, from math import sqrt, from math import * (не рекомендуется). Алиасы: import numpy as np. Пакет — директория с __init__.py. Относительные импорты: from . import module, from ..package import module. sys.path определяет пути поиска модулей. __name__ == '__main__' — проверка, запущен ли файл напрямую. Стандартная библиотека: os, sys, json, re, datetime, collections, itertools, functools."
+  },
+  {
+    "id": "decorators",
+    "title": "Декораторы",
+    "content": "Декоратор — функция, принимающая функцию и возвращающая новую функцию. Синтаксис: @decorator перед def. Пример: def my_decorator(func): def wrapper(*args, **kwargs): print('Before'); result = func(*args, **kwargs); print('After'); return result; return wrapper. @functools.wraps(func) сохраняет метаданные оригинальной функции. Декоратор с аргументами: def decorator(arg): def actual_decorator(func): ...; return actual_decorator. Встроенные: @property, @staticmethod, @classmethod. Можно применять несколько декораторов: @a @b def f() означает a(b(f))."
+  },
+  {
+    "id": "generators",
+    "title": "Генераторы (yield)",
+    "content": "Генератор — функция с yield вместо return. При вызове возвращает итератор. yield приостанавливает выполнение и возвращает значение, при следующем next() выполнение продолжается. Пример: def count_up(n): i = 0; while i < n: yield i; i += 1. Генераторы ленивые — вычисляют значения по требованию. send(value) отправляет значение в генератор. yield from iterable делегирует итерацию другому итератору. Генераторы используются для обработки больших данных без загрузки в память."
+  },
+  {
+    "id": "context_managers",
+    "title": "Контекстные менеджеры",
+    "content": "Контекстный менеджер управляет ресурсами через with. Протокол: __enter__() вызывается при входе в with, __exit__(exc_type, exc_val, exc_tb) при выходе. Пример: class MyContext: def __enter__(self): return self; def __exit__(self, *args): self.cleanup(). contextlib.contextmanager — декоратор для создания через генератор: @contextmanager def my_ctx(): setup(); yield resource; cleanup(). contextlib.suppress(Exception) подавляет указанные исключения. Вложенные with: with open('a') as f1, open('b') as f2."
+  }
+]

@@ -1,0 +1,20 @@
+stages:
+  - test
+
+ragas-evaluation:
+  stage: test
+  image: python:3.11
+  variables:
+    PIP_CACHE_DIR: "$CI_PROJECT_DIR/.pip-cache"
+  cache:
+    paths:
+      - .pip-cache/
+  before_script:
+    - pip install -e ".[dev]"
+  script:
+    - pytest tests/test_ragas.py -v --tb=short
+  artifacts:
+    paths:
+      - results/
+    when: always
+    expire_in: 30 days
